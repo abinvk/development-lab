@@ -1,0 +1,259 @@
+import { useState } from "react";
+import "./App.css";
+
+const initialChats = [
+  {
+    id: 1,
+    name: "Alex Johnson",
+    avatar: "A",
+    color: "#e7c5a5",
+    message: "Hey! How are you?",
+    time: "10:30 AM",
+    online: true,
+    messages: [
+      { text: "Hey! How are you?", sent: false },
+      { text: "I'm doing great! What about you?", sent: true },
+      { text: "I'm good too. Working on something new?", sent: false },
+    ],
+  },
+  {
+    id: 2,
+    name: "Sarah Williams",
+    avatar: "S",
+    color: "#d7c8f2",
+    message: "See you tomorrow!",
+    time: "09:45 AM",
+    online: true,
+    messages: [
+      { text: "Are we meeting tomorrow?", sent: false },
+      { text: "Yes! See you tomorrow.", sent: true },
+    ],
+  },
+  {
+    id: 3,
+    name: "Michael Brown",
+    avatar: "M",
+    color: "#c5dfcf",
+    message: "Thanks for the update.",
+    time: "Yesterday",
+    online: false,
+    messages: [
+      { text: "Thanks for the update.", sent: false },
+    ],
+  },
+  {
+    id: 4,
+    name: "Emma Davis",
+    avatar: "E",
+    color: "#f0c7ce",
+    message: "That sounds amazing!",
+    time: "Yesterday",
+    online: false,
+    messages: [
+      { text: "That sounds amazing!", sent: false },
+    ],
+  },
+];
+
+function App() {
+  const [chats, setChats] = useState(initialChats);
+  const [selectedId, setSelectedId] = useState(1);
+  const [search, setSearch] = useState("");
+  const [message, setMessage] = useState("");
+  const [darkMode, setDarkMode] = useState(false);
+
+  const selectedChat = chats.find(
+    (chat) => chat.id === selectedId
+  );
+
+  const filteredChats = chats.filter((chat) =>
+    chat.name.toLowerCase().includes(search.toLowerCase())
+  );
+
+  function sendMessage(e) {
+    e.preventDefault();
+
+    if (!message.trim()) return;
+
+    setChats((previousChats) =>
+      previousChats.map((chat) =>
+        chat.id === selectedId
+          ? {
+              ...chat,
+              message: message,
+              time: "Now",
+              messages: [
+                ...chat.messages,
+                { text: message, sent: true },
+              ],
+            }
+          : chat
+      )
+    );
+
+    setMessage("");
+  }
+
+  return (
+    <div className={`app ${darkMode ? "dark" : ""}`}>
+      <aside className="sidebar">
+        <div className="brand">
+          <div className="brand-icon">C</div>
+          <h2>connectly<span>.</span></h2>
+        </div>
+
+        <div className="profile">
+          <div className="avatar my-avatar">A</div>
+          <div>
+            <h4>Abin VK</h4>
+            <p>My Account</p>
+          </div>
+          <span className="profile-menu">•••</span>
+        </div>
+
+        <div className="sidebar-label">MENU</div>
+
+        <nav className="menu">
+          <button className="menu-item active">▣ <span>Chats</span></button>
+          <button className="menu-item">♙ <span>Contacts</span></button>
+          <button className="menu-item">☆ <span>Starred</span></button>
+          <button className="menu-item">⚙ <span>Settings</span></button>
+        </nav>
+
+        <div className="sidebar-bottom">
+          <button
+            className="theme-button"
+            onClick={() => setDarkMode(!darkMode)}
+          >
+            <span>{darkMode ? "☀" : "☾"}</span>
+            {darkMode ? "Light Mode" : "Dark Mode"}
+          </button>
+          <p>Connectly v1.0</p>
+        </div>
+      </aside>
+
+      <main className="chat-list">
+        <div className="list-header">
+          <div>
+            <h1>Messages</h1>
+            <p>Your conversations</p>
+          </div>
+          <button className="new-chat">+</button>
+        </div>
+
+        <div className="search-box">
+          <span>⌕</span>
+          <input
+            type="text"
+            placeholder="Search conversations..."
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+          />
+        </div>
+
+        <div className="chat-heading">
+          <span>ALL MESSAGES</span>
+          <span>{filteredChats.length}</span>
+        </div>
+
+        <div className="chat-items">
+          {filteredChats.map((chat) => (
+            <button
+              key={chat.id}
+              className={`chat-item ${
+                selectedId === chat.id ? "selected" : ""
+              }`}
+              onClick={() => setSelectedId(chat.id)}
+            >
+              <div
+                className="avatar"
+                style={{ background: chat.color }}
+              >
+                {chat.avatar}
+                {chat.online && <span className="online-dot" />}
+              </div>
+
+              <div className="chat-info">
+                <div className="chat-name-row">
+                  <h4>{chat.name}</h4>
+                  <span>{chat.time}</span>
+                </div>
+                <p>{chat.message}</p>
+              </div>
+            </button>
+          ))}
+
+          {filteredChats.length === 0 && (
+            <p className="empty-search">No conversations found.</p>
+          )}
+        </div>
+      </main>
+
+      <section className="conversation">
+        {selectedChat && (
+          <>
+            <header className="conversation-header">
+              <div className="header-user">
+                <div
+                  className="avatar"
+                  style={{ background: selectedChat.color }}
+                >
+                  {selectedChat.avatar}
+                  {selectedChat.online && <span className="online-dot" />}
+                </div>
+                <div>
+                  <h3>{selectedChat.name}</h3>
+                  <p>
+                    {selectedChat.online ? "● Online" : "Offline"}
+                  </p>
+                </div>
+              </div>
+
+              <div className="header-actions">
+                <button title="Search">⌕</button>
+                <button title="More options">•••</button>
+              </div>
+            </header>
+
+            <div className="messages-area">
+              <div className="date-label">TODAY</div>
+
+              {selectedChat.messages.map((msg, index) => (
+                <div
+                  key={index}
+                  className={`message-row ${
+                    msg.sent ? "sent" : "received"
+                  }`}
+                >
+                  <div className="message-bubble">
+                    {msg.text}
+                    <span className="message-time">
+                      10:30 AM {msg.sent ? "✓✓" : ""}
+                    </span>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <form className="message-form" onSubmit={sendMessage}>
+              <button type="button" className="attach-button">
+                +
+              </button>
+              <input
+                type="text"
+                placeholder="Type your message..."
+                value={message}
+                onChange={(e) => setMessage(e.target.value)}
+              />
+              <button type="submit" className="send-button">
+                ➤
+              </button>
+            </form>
+          </>
+        )}
+      </section>
+    </div>
+  );
+}
+
+export default App;
