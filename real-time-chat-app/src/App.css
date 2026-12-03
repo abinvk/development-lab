@@ -624,3 +624,143 @@ button {
     max-width: 85%;
   }
 }
+
+/* Contacts Page */
+
+.contacts-page {
+  min-height: 100%;
+  padding: 35px;
+  background: var(--bg);
+  color: var(--text);
+  overflow-y: auto;
+}
+
+.contacts-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.contacts-header h1 {
+  font-size: 25px;
+}
+
+.contacts-header p {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 7px;
+}
+
+.add-contact-button {
+  background: var(--accent);
+  color: white;
+  border: none;
+  border-radius: 9px;
+  padding: 12px 17px;
+  font-size: 12px;
+}
+
+.contacts-search {
+  width: 100%;
+  max-width: 450px;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  outline: none;
+  background: var(--panel);
+  color: var(--text);
+  font-size: 12px;
+  margin-bottom: 20px;
+}
+
+.contacts-count {
+  color: var(--muted);
+  font-size: 12px;
+  margin-bottom: 18px;
+}
+
+.contacts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 18px;
+}
+
+.contact-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  padding: 25px 15px;
+  text-align: center;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.contact-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+}
+
+.contact-avatar {
+  width: 65px;
+  height: 65px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 15px;
+  font-weight: 700;
+  font-size: 18px;
+  color: #383044;
+}
+
+.contact-card h3 {
+  font-size: 14px;
+  margin-bottom: 7px;
+}
+
+.contact-card p {
+  font-size: 10px;
+  color: var(--muted);
+  margin-bottom: 18px;
+}
+
+.message-contact-button {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid var(--border);
+  background: var(--hover);
+  color: var(--accent);
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.message-contact-button:hover {
+  background: var(--accent);
+  color: white;
+}
+
+.no-contacts {
+  color: var(--muted);
+  font-size: 13px;
+  padding: 20px 0;
+}
+
+@media (max-width: 600px) {
+  .contacts-page {
+    padding: 20px 15px;
+  }
+
+  .contacts-header h1 {
+    font-size: 21px;
+  }
+
+  .contacts-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .contact-card {
+    padding: 20px 10px;
+  }
+}
