@@ -1,5 +1,6 @@
 import { useState } from "react";
 import "./App.css";
+import Contacts from "./pages/Contacts";
 
 const initialChats = [
   {
@@ -62,6 +63,7 @@ function App() {
   const [message, setMessage] = useState("");
   const [darkMode, setDarkMode] = useState(false);
   const [mobileChatOpen, setMobileChatOpen] = useState(false);
+  const [activePage, setActivePage] = useState("chats");
 
   const selectedChat = chats.find(
     (chat) => chat.id === selectedId
@@ -124,11 +126,28 @@ function App() {
         <div className="sidebar-label">MENU</div>
 
         <nav className="menu">
-          <button className="menu-item active">
+
+          <button
+            className={`menu-item ${
+              activePage === "chats" ? "active" : ""
+            }`}
+            onClick={() => {
+              setActivePage("chats");
+              setMobileChatOpen(false);
+            }}
+          >
             ▣ <span>Chats</span>
           </button>
 
-          <button className="menu-item">
+          <button
+            className={`menu-item ${
+              activePage === "contacts" ? "active" : ""
+            }`}
+            onClick={() => {
+              setActivePage("contacts");
+              setMobileChatOpen(false);
+            }}
+          >
             ♙ <span>Contacts</span>
           </button>
 
@@ -139,6 +158,7 @@ function App() {
           <button className="menu-item">
             ⚙ <span>Settings</span>
           </button>
+
         </nav>
 
         <div className="sidebar-bottom">
@@ -156,196 +176,205 @@ function App() {
         </div>
       </aside>
 
-      {/* CHAT LIST */}
+      {/* MAIN CONTENT */}
 
-      <main className="chat-list">
+      {activePage === "contacts" ? (
 
-        <div className="list-header">
-          <div>
-            <h1>Messages</h1>
-            <p>Your conversations</p>
-          </div>
+        <main className="main-content">
+          <Contacts />
+        </main>
 
-          <button className="new-chat">+</button>
-        </div>
+      ) : (
 
-        <div className="search-box">
-          <span>⌕</span>
+        <>
 
-          <input
-            type="text"
-            placeholder="Search conversations..."
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-          />
-        </div>
+          {/* CHAT LIST */}
 
-        <div className="chat-heading">
-          <span>ALL MESSAGES</span>
-          <span>{filteredChats.length}</span>
-        </div>
+          <main className="chat-list">
 
-        <div className="chat-items">
-
-          {filteredChats.map((chat) => (
-            <button
-              key={chat.id}
-              className={`chat-item ${
-                selectedId === chat.id ? "selected" : ""
-              }`}
-              onClick={() => {
-                setSelectedId(chat.id);
-                setMobileChatOpen(true);
-              }}
-            >
-              <div
-                className="avatar"
-                style={{ background: chat.color }}
-              >
-                {chat.avatar}
-
-                {chat.online && (
-                  <span className="online-dot" />
-                )}
+            <div className="list-header">
+              <div>
+                <h1>Messages</h1>
+                <p>Your conversations</p>
               </div>
 
-              <div className="chat-info">
-
-                <div className="chat-name-row">
-                  <h4>{chat.name}</h4>
-                  <span>{chat.time}</span>
-                </div>
-
-                <p>{chat.message}</p>
-
-              </div>
-            </button>
-          ))}
-
-          {filteredChats.length === 0 && (
-            <p className="empty-search">
-              No conversations found.
-            </p>
-          )}
-
-        </div>
-      </main>
-
-      {/* CONVERSATION WINDOW */}
-
-      <section className="conversation">
-
-        {selectedChat && (
-          <>
-
-            <header className="conversation-header">
-
-              {/* MOBILE BACK BUTTON */}
-
-              <button
-                className="mobile-back"
-                onClick={() => setMobileChatOpen(false)}
-              >
-                ←
-              </button>
-
-              <div className="header-user">
-
-                <div
-                  className="avatar"
-                  style={{
-                    background: selectedChat.color,
-                  }}
-                >
-                  {selectedChat.avatar}
-
-                  {selectedChat.online && (
-                    <span className="online-dot" />
-                  )}
-                </div>
-
-                <div>
-                  <h3>{selectedChat.name}</h3>
-
-                  <p>
-                    {selectedChat.online
-                      ? "● Online"
-                      : "Offline"}
-                  </p>
-                </div>
-
-              </div>
-
-              <div className="header-actions">
-                <button title="Search">⌕</button>
-                <button title="More options">•••</button>
-              </div>
-
-            </header>
-
-            {/* MESSAGES */}
-
-            <div className="messages-area">
-
-              <div className="date-label">
-                TODAY
-              </div>
-
-              {selectedChat.messages.map((msg, index) => (
-                <div
-                  key={index}
-                  className={`message-row ${
-                    msg.sent ? "sent" : "received"
-                  }`}
-                >
-                  <div className="message-bubble">
-
-                    {msg.text}
-
-                    <span className="message-time">
-                      10:30 AM {msg.sent ? "✓✓" : ""}
-                    </span>
-
-                  </div>
-                </div>
-              ))}
-
+              <button className="new-chat">+</button>
             </div>
 
-            {/* MESSAGE INPUT */}
-
-            <form
-              className="message-form"
-              onSubmit={sendMessage}
-            >
-
-              <button
-                type="button"
-                className="attach-button"
-              >
-                +
-              </button>
+            <div className="search-box">
+              <span>⌕</span>
 
               <input
                 type="text"
-                placeholder="Type your message..."
-                value={message}
-                onChange={(e) => setMessage(e.target.value)}
+                placeholder="Search conversations..."
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
               />
+            </div>
 
-              <button
-                type="submit"
-                className="send-button"
-              >
-                ➤
-              </button>
+            <div className="chat-heading">
+              <span>ALL MESSAGES</span>
+              <span>{filteredChats.length}</span>
+            </div>
 
-            </form>
+            <div className="chat-items">
 
-          </>
-        )}
+              {filteredChats.map((chat) => (
+                <button
+                  key={chat.id}
+                  className={`chat-item ${
+                    selectedId === chat.id ? "selected" : ""
+                  }`}
+                  onClick={() => {
+                    setSelectedId(chat.id);
+                    setMobileChatOpen(true);
+                  }}
+                >
+                  <div
+                    className="avatar"
+                    style={{ background: chat.color }}
+                  >
+                    {chat.avatar}
 
-      </section>
+                    {chat.online && (
+                      <span className="online-dot" />
+                    )}
+                  </div>
+
+                  <div className="chat-info">
+
+                    <div className="chat-name-row">
+                      <h4>{chat.name}</h4>
+                      <span>{chat.time}</span>
+                    </div>
+
+                    <p>{chat.message}</p>
+
+                  </div>
+                </button>
+              ))}
+
+              {filteredChats.length === 0 && (
+                <p className="empty-search">
+                  No conversations found.
+                </p>
+              )}
+
+            </div>
+          </main>
+
+          {/* CONVERSATION WINDOW */}
+
+          <section className="conversation">
+
+            {selectedChat && (
+              <>
+
+                <header className="conversation-header">
+
+                  <button
+                    className="mobile-back"
+                    onClick={() => setMobileChatOpen(false)}
+                  >
+                    ←
+                  </button>
+
+                  <div className="header-user">
+
+                    <div
+                      className="avatar"
+                      style={{
+                        background: selectedChat.color,
+                      }}
+                    >
+                      {selectedChat.avatar}
+
+                      {selectedChat.online && (
+                        <span className="online-dot" />
+                      )}
+                    </div>
+
+                    <div>
+                      <h3>{selectedChat.name}</h3>
+
+                      <p>
+                        {selectedChat.online
+                          ? "● Online"
+                          : "Offline"}
+                      </p>
+                    </div>
+
+                  </div>
+
+                  <div className="header-actions">
+                    <button title="Search">⌕</button>
+                    <button title="More options">•••</button>
+                  </div>
+
+                </header>
+
+                <div className="messages-area">
+
+                  <div className="date-label">
+                    TODAY
+                  </div>
+
+                  {selectedChat.messages.map((msg, index) => (
+                    <div
+                      key={index}
+                      className={`message-row ${
+                        msg.sent ? "sent" : "received"
+                      }`}
+                    >
+                      <div className="message-bubble">
+
+                        {msg.text}
+
+                        <span className="message-time">
+                          10:30 AM {msg.sent ? "✓✓" : ""}
+                        </span>
+
+                      </div>
+                    </div>
+                  ))}
+
+                </div>
+
+                <form
+                  className="message-form"
+                  onSubmit={sendMessage}
+                >
+
+                  <button
+                    type="button"
+                    className="attach-button"
+                  >
+                    +
+                  </button>
+
+                  <input
+                    type="text"
+                    placeholder="Type your message..."
+                    value={message}
+                    onChange={(e) => setMessage(e.target.value)}
+                  />
+
+                  <button
+                    type="submit"
+                    className="send-button"
+                  >
+                    ➤
+                  </button>
+
+                </form>
+
+              </>
+            )}
+
+          </section>
+
+        </>
+      )}
 
     </div>
   );
