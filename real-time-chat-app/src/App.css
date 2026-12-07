@@ -814,3 +814,48 @@ button {
     width: 100%;
   }
 }
+/* Add Contact Form */
+
+.add-contact-form {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 22px;
+  margin-bottom: 25px;
+  max-width: 450px;
+}
+
+.add-contact-form h3 {
+  color: var(--text);
+  margin: 0 0 18px;
+}
+
+.add-contact-form input,
+.add-contact-form select {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 14px;
+  outline: none;
+}
+
+.save-contact-button {
+  width: 100%;
+  padding: 12px;
+  background: var(--accent);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.contact-error {
+  color: #e05252;
+  font-size: 13px;
+  margin: 0 0 12px;
+}

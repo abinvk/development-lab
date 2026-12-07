@@ -9,11 +9,56 @@ const initialContacts = [
 ];
 
 function Contacts({ onMessage }) {
+  const [contacts, setContacts] = useState(initialContacts);
   const [search, setSearch] = useState("");
+  const [showForm, setShowForm] = useState(false);
+  const [name, setName] = useState("");
+  const [status, setStatus] = useState("Online");
+  const [error, setError] = useState("");
 
-  const filteredContacts = initialContacts.filter((contact) =>
+  const filteredContacts = contacts.filter((contact) =>
     contact.name.toLowerCase().includes(search.toLowerCase())
   );
+
+  const addContact = (e) => {
+    e.preventDefault();
+
+    const trimmedName = name.trim();
+
+    if (!trimmedName) {
+      setError("Please enter a contact name.");
+      return;
+    }
+
+    const alreadyExists = contacts.some(
+      (contact) =>
+        contact.name.toLowerCase() === trimmedName.toLowerCase()
+    );
+
+    if (alreadyExists) {
+      setError("This contact already exists.");
+      return;
+    }
+
+    const newContact = {
+      id: Date.now(),
+      name: trimmedName,
+      status,
+      initials: trimmedName
+        .split(" ")
+        .map((word) => word[0])
+        .join("")
+        .slice(0, 2)
+        .toUpperCase(),
+      color: "#d8c9ff",
+    };
+
+    setContacts((prev) => [...prev, newContact]);
+    setName("");
+    setStatus("Online");
+    setError("");
+    setShowForm(false);
+  };
 
   return (
     <div className="contacts-page">
@@ -23,10 +68,46 @@ function Contacts({ onMessage }) {
           <p>Your friends and connections</p>
         </div>
 
-        <button className="add-contact-button">
-          + Add Contact
+        <button
+          className="add-contact-button"
+          onClick={() => {
+            setShowForm(!showForm);
+            setError("");
+          }}
+        >
+          {showForm ? "Cancel" : "+ Add Contact"}
         </button>
       </div>
+
+      {showForm && (
+        <form className="add-contact-form" onSubmit={addContact}>
+          <h3>Add New Contact</h3>
+
+          <input
+            type="text"
+            placeholder="Enter contact name"
+            value={name}
+            onChange={(e) => {
+              setName(e.target.value);
+              setError("");
+            }}
+          />
+
+          <select
+            value={status}
+            onChange={(e) => setStatus(e.target.value)}
+          >
+            <option value="Online">Online</option>
+            <option value="Offline">Offline</option>
+          </select>
+
+          {error && <p className="contact-error">{error}</p>}
+
+          <button type="submit" className="save-contact-button">
+            Save Contact
+          </button>
+        </form>
+      )}
 
       <input
         className="contacts-search"
