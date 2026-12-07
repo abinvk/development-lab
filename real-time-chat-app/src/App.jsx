@@ -73,6 +73,8 @@ function App() {
     chat.name.toLowerCase().includes(search.toLowerCase())
   );
 
+  // SEND MESSAGE
+
   function sendMessage(e) {
     e.preventDefault();
 
@@ -97,12 +99,48 @@ function App() {
     setMessage("");
   }
 
+  // CONTACT MESSAGE INTEGRATION
+
+  function handleContactMessage(contact) {
+    const existingChat = chats.find(
+      (chat) => chat.name === contact.name
+    );
+
+    if (existingChat) {
+      setSelectedId(existingChat.id);
+    } else {
+      const newChat = {
+        id: Date.now(),
+        name: contact.name,
+        avatar: contact.initials,
+        color: contact.color,
+        message: "Start a conversation",
+        time: "Now",
+        online: contact.status === "Online",
+        messages: [],
+      };
+
+      setChats((previousChats) => [
+        newChat,
+        ...previousChats,
+      ]);
+
+      setSelectedId(newChat.id);
+    }
+
+    setActivePage("chats");
+    setMobileChatOpen(true);
+  }
+
   return (
     <div
       className={`app ${darkMode ? "dark" : ""} ${
         mobileChatOpen ? "mobile-chat-open" : ""
+      } ${
+        activePage === "contacts" ? "contacts-view" : ""
       }`}
     >
+
       {/* SIDEBAR */}
 
       <aside className="sidebar">
@@ -113,6 +151,7 @@ function App() {
         </div>
 
         <div className="profile">
+
           <div className="avatar my-avatar">A</div>
 
           <div>
@@ -121,11 +160,14 @@ function App() {
           </div>
 
           <span className="profile-menu">•••</span>
+
         </div>
 
         <div className="sidebar-label">MENU</div>
 
         <nav className="menu">
+
+          {/* CHATS BUTTON */}
 
           <button
             className={`menu-item ${
@@ -138,6 +180,8 @@ function App() {
           >
             ▣ <span>Chats</span>
           </button>
+
+          {/* CONTACTS BUTTON */}
 
           <button
             className={`menu-item ${
@@ -161,6 +205,8 @@ function App() {
 
         </nav>
 
+        {/* DARK MODE */}
+
         <div className="sidebar-bottom">
 
           <button
@@ -174,6 +220,7 @@ function App() {
           <p>Connectly v1.0</p>
 
         </div>
+
       </aside>
 
       {/* MAIN CONTENT */}
@@ -181,7 +228,7 @@ function App() {
       {activePage === "contacts" ? (
 
         <main className="main-content">
-          <Contacts />
+          <Contacts onMessage={handleContactMessage} />
         </main>
 
       ) : (
@@ -193,15 +240,20 @@ function App() {
           <main className="chat-list">
 
             <div className="list-header">
+
               <div>
                 <h1>Messages</h1>
                 <p>Your conversations</p>
               </div>
 
               <button className="new-chat">+</button>
+
             </div>
 
+            {/* SEARCH */}
+
             <div className="search-box">
+
               <span>⌕</span>
 
               <input
@@ -210,6 +262,7 @@ function App() {
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
               />
+
             </div>
 
             <div className="chat-heading">
@@ -217,9 +270,12 @@ function App() {
               <span>{filteredChats.length}</span>
             </div>
 
+            {/* CHAT ITEMS */}
+
             <div className="chat-items">
 
               {filteredChats.map((chat) => (
+
                 <button
                   key={chat.id}
                   className={`chat-item ${
@@ -230,15 +286,18 @@ function App() {
                     setMobileChatOpen(true);
                   }}
                 >
+
                   <div
                     className="avatar"
                     style={{ background: chat.color }}
                   >
+
                     {chat.avatar}
 
                     {chat.online && (
                       <span className="online-dot" />
                     )}
+
                   </div>
 
                   <div className="chat-info">
@@ -251,7 +310,9 @@ function App() {
                     <p>{chat.message}</p>
 
                   </div>
+
                 </button>
+
               ))}
 
               {filteredChats.length === 0 && (
@@ -261,6 +322,7 @@ function App() {
               )}
 
             </div>
+
           </main>
 
           {/* CONVERSATION WINDOW */}
@@ -268,7 +330,10 @@ function App() {
           <section className="conversation">
 
             {selectedChat && (
+
               <>
+
+                {/* HEADER */}
 
                 <header className="conversation-header">
 
@@ -287,14 +352,17 @@ function App() {
                         background: selectedChat.color,
                       }}
                     >
+
                       {selectedChat.avatar}
 
                       {selectedChat.online && (
                         <span className="online-dot" />
                       )}
+
                     </div>
 
                     <div>
+
                       <h3>{selectedChat.name}</h3>
 
                       <p>
@@ -302,6 +370,7 @@ function App() {
                           ? "● Online"
                           : "Offline"}
                       </p>
+
                     </div>
 
                   </div>
@@ -313,6 +382,8 @@ function App() {
 
                 </header>
 
+                {/* MESSAGES */}
+
                 <div className="messages-area">
 
                   <div className="date-label">
@@ -320,12 +391,14 @@ function App() {
                   </div>
 
                   {selectedChat.messages.map((msg, index) => (
+
                     <div
                       key={index}
                       className={`message-row ${
                         msg.sent ? "sent" : "received"
                       }`}
                     >
+
                       <div className="message-bubble">
 
                         {msg.text}
@@ -335,10 +408,14 @@ function App() {
                         </span>
 
                       </div>
+
                     </div>
+
                   ))}
 
                 </div>
+
+                {/* MESSAGE INPUT */}
 
                 <form
                   className="message-form"
@@ -369,11 +446,13 @@ function App() {
                 </form>
 
               </>
+
             )}
 
           </section>
 
         </>
+
       )}
 
     </div>

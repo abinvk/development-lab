@@ -780,3 +780,37 @@ button {
     width: 100%;
   }
 }
+/* Contacts Page Layout */
+
+.app.contacts-view {
+  grid-template-columns: 230px minmax(0, 1fr);
+}
+
+.main-content {
+  min-width: 0;
+  min-height: 0;
+  overflow-y: auto;
+  background: var(--bg);
+}
+
+.contacts-page {
+  min-height: 100%;
+  width: 100%;
+}
+
+@media (max-width: 900px) {
+  .app.contacts-view {
+    grid-template-columns: 75px minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .app.contacts-view {
+    grid-template-columns: 1fr;
+  }
+
+  .main-content {
+    grid-column: 1 / -1;
+    width: 100%;
+  }
+}
