@@ -11,6 +11,7 @@ const initialChats = [
     message: "Hey! How are you?",
     time: "10:30 AM",
     online: true,
+    isStarred: false,
     messages: [
       { text: "Hey! How are you?", sent: false },
       { text: "I'm doing great! What about you?", sent: true },
@@ -25,6 +26,7 @@ const initialChats = [
     message: "See you tomorrow!",
     time: "09:45 AM",
     online: true,
+    isStarred: false,
     messages: [
       { text: "Are we meeting tomorrow?", sent: false },
       { text: "Yes! See you tomorrow.", sent: true },
@@ -38,6 +40,7 @@ const initialChats = [
     message: "Thanks for the update.",
     time: "Yesterday",
     online: false,
+    isStarred: false,
     messages: [
       { text: "Thanks for the update.", sent: false },
     ],
@@ -50,6 +53,7 @@ const initialChats = [
     message: "That sounds amazing!",
     time: "Yesterday",
     online: false,
+    isStarred: false,
     messages: [
       { text: "That sounds amazing!", sent: false },
     ],
@@ -64,6 +68,7 @@ function App() {
   const [darkMode, setDarkMode] = useState(false);
   const [mobileChatOpen, setMobileChatOpen] = useState(false);
   const [activePage, setActivePage] = useState("chats");
+  const [filterMode, setFilterMode] = useState("all");
 
   const selectedChat = chats.find(
     (chat) => chat.id === selectedId
@@ -72,6 +77,22 @@ function App() {
   const filteredChats = chats.filter((chat) =>
     chat.name.toLowerCase().includes(search.toLowerCase())
   );
+
+  const displayedChats = filteredChats.filter((chat) =>
+    filterMode === "starred" ? chat.isStarred : true
+  );
+
+  // TOGGLE STARRED CHAT
+
+  function toggleStar() {
+    setChats((previousChats) =>
+      previousChats.map((chat) =>
+        chat.id === selectedId
+          ? { ...chat, isStarred: !chat.isStarred }
+          : chat
+      )
+    );
+  }
 
   // SEND MESSAGE
 
@@ -117,6 +138,7 @@ function App() {
         message: "Start a conversation",
         time: "Now",
         online: contact.status === "Online",
+        isStarred: false,
         messages: [],
       };
 
@@ -128,6 +150,7 @@ function App() {
       setSelectedId(newChat.id);
     }
 
+    setFilterMode("all");
     setActivePage("chats");
     setMobileChatOpen(true);
   }
@@ -151,7 +174,6 @@ function App() {
         </div>
 
         <div className="profile">
-
           <div className="avatar my-avatar">A</div>
 
           <div>
@@ -160,28 +182,26 @@ function App() {
           </div>
 
           <span className="profile-menu">•••</span>
-
         </div>
 
         <div className="sidebar-label">MENU</div>
 
         <nav className="menu">
 
-          {/* CHATS BUTTON */}
-
           <button
             className={`menu-item ${
-              activePage === "chats" ? "active" : ""
+              activePage === "chats" && filterMode === "all"
+                ? "active"
+                : ""
             }`}
             onClick={() => {
               setActivePage("chats");
+              setFilterMode("all");
               setMobileChatOpen(false);
             }}
           >
             ▣ <span>Chats</span>
           </button>
-
-          {/* CONTACTS BUTTON */}
 
           <button
             className={`menu-item ${
@@ -195,7 +215,18 @@ function App() {
             ♙ <span>Contacts</span>
           </button>
 
-          <button className="menu-item">
+          <button
+            className={`menu-item ${
+              activePage === "chats" && filterMode === "starred"
+                ? "active"
+                : ""
+            }`}
+            onClick={() => {
+              setActivePage("chats");
+              setFilterMode("starred");
+              setMobileChatOpen(false);
+            }}
+          >
             ☆ <span>Starred</span>
           </button>
 
@@ -208,7 +239,6 @@ function App() {
         {/* DARK MODE */}
 
         <div className="sidebar-bottom">
-
           <button
             className="theme-button"
             onClick={() => setDarkMode(!darkMode)}
@@ -218,7 +248,6 @@ function App() {
           </button>
 
           <p>Connectly v1.0</p>
-
         </div>
 
       </aside>
@@ -240,20 +269,23 @@ function App() {
           <main className="chat-list">
 
             <div className="list-header">
-
               <div>
-                <h1>Messages</h1>
-                <p>Your conversations</p>
+                <h1>
+                  {filterMode === "starred" ? "Starred" : "Messages"}
+                </h1>
+                <p>
+                  {filterMode === "starred"
+                    ? "Your important conversations"
+                    : "Your conversations"}
+                </p>
               </div>
 
               <button className="new-chat">+</button>
-
             </div>
 
             {/* SEARCH */}
 
             <div className="search-box">
-
               <span>⌕</span>
 
               <input
@@ -262,19 +294,23 @@ function App() {
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
               />
-
             </div>
 
             <div className="chat-heading">
-              <span>ALL MESSAGES</span>
-              <span>{filteredChats.length}</span>
+              <span>
+                {filterMode === "starred"
+                  ? "STARRED MESSAGES"
+                  : "ALL MESSAGES"}
+              </span>
+
+              <span>{displayedChats.length}</span>
             </div>
 
             {/* CHAT ITEMS */}
 
             <div className="chat-items">
 
-              {filteredChats.map((chat) => (
+              {displayedChats.map((chat) => (
 
                 <button
                   key={chat.id}
@@ -291,13 +327,11 @@ function App() {
                     className="avatar"
                     style={{ background: chat.color }}
                   >
-
                     {chat.avatar}
 
                     {chat.online && (
                       <span className="online-dot" />
                     )}
-
                   </div>
 
                   <div className="chat-info">
@@ -311,13 +345,19 @@ function App() {
 
                   </div>
 
+                  {chat.isStarred && (
+                    <span className="star-indicator">★</span>
+                  )}
+
                 </button>
 
               ))}
 
-              {filteredChats.length === 0 && (
+              {displayedChats.length === 0 && (
                 <p className="empty-search">
-                  No conversations found.
+                  {filterMode === "starred"
+                    ? "No starred chats yet."
+                    : "No conversations found."}
                 </p>
               )}
 
@@ -352,17 +392,14 @@ function App() {
                         background: selectedChat.color,
                       }}
                     >
-
                       {selectedChat.avatar}
 
                       {selectedChat.online && (
                         <span className="online-dot" />
                       )}
-
                     </div>
 
                     <div>
-
                       <h3>{selectedChat.name}</h3>
 
                       <p>
@@ -370,14 +407,27 @@ function App() {
                           ? "● Online"
                           : "Offline"}
                       </p>
-
                     </div>
 
                   </div>
 
                   <div className="header-actions">
+
                     <button title="Search">⌕</button>
+
+                    <button
+                      title={
+                        selectedChat.isStarred
+                          ? "Remove from Starred"
+                          : "Add to Starred"
+                      }
+                      onClick={toggleStar}
+                    >
+                      {selectedChat.isStarred ? "★" : "☆"}
+                    </button>
+
                     <button title="More options">•••</button>
+
                   </div>
 
                 </header>
@@ -386,9 +436,7 @@ function App() {
 
                 <div className="messages-area">
 
-                  <div className="date-label">
-                    TODAY
-                  </div>
+                  <div className="date-label">TODAY</div>
 
                   {selectedChat.messages.map((msg, index) => (
 
@@ -400,13 +448,11 @@ function App() {
                     >
 
                       <div className="message-bubble">
-
                         {msg.text}
 
                         <span className="message-time">
                           10:30 AM {msg.sent ? "✓✓" : ""}
                         </span>
-
                       </div>
 
                     </div>

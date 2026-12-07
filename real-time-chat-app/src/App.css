@@ -859,3 +859,15 @@ button {
   font-size: 13px;
   margin: 0 0 12px;
 }
+/* Starred Chat */
+
+.star-indicator {
+  color: #e6ad32;
+  font-size: 16px;
+  margin-left: 5px;
+  flex-shrink: 0;
+}
+
+.header-actions button {
+  cursor: pointer;
+}
