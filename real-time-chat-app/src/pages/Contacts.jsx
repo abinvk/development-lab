@@ -8,7 +8,7 @@ const initialContacts = [
   { id: 5, name: "Meera", status: "Online", initials: "ME", color: "#c9ddff" },
 ];
 
-function Contacts() {
+function Contacts({ onMessage }) {
   const [search, setSearch] = useState("");
 
   const filteredContacts = initialContacts.filter((contact) =>
@@ -23,7 +23,9 @@ function Contacts() {
           <p>Your friends and connections</p>
         </div>
 
-        <button className="add-contact-button">+ Add Contact</button>
+        <button className="add-contact-button">
+          + Add Contact
+        </button>
       </div>
 
       <input
@@ -51,7 +53,10 @@ function Contacts() {
             <h3>{contact.name}</h3>
             <p>{contact.status}</p>
 
-            <button className="message-contact-button">
+            <button
+              className="message-contact-button"
+              onClick={() => onMessage(contact)}
+            >
               Message
             </button>
           </div>
