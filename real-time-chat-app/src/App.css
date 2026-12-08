@@ -871,3 +871,11 @@ button {
 .header-actions button {
   cursor: pointer;
 }
+/* Backend API Status */
+
+.api-status {
+  font-size: 11px;
+  color: #16a36a;
+  margin: 8px 0;
+  overflow-wrap: anywhere;
+}

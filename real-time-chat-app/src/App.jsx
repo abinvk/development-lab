@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import "./App.css";
 import Contacts from "./pages/Contacts";
 
@@ -69,6 +69,27 @@ function App() {
   const [mobileChatOpen, setMobileChatOpen] = useState(false);
   const [activePage, setActivePage] = useState("chats");
   const [filterMode, setFilterMode] = useState("all");
+
+  // BACKEND API STATUS
+
+  const [apiStatus, setApiStatus] = useState("Checking...");
+
+  useEffect(() => {
+    fetch("http://localhost:5000/api/status")
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error("API request failed");
+        }
+
+        return response.json();
+      })
+      .then((data) => {
+        setApiStatus(data.message);
+      })
+      .catch(() => {
+        setApiStatus("Backend Disconnected");
+      });
+  }, []);
 
   const selectedChat = chats.find(
     (chat) => chat.id === selectedId
@@ -174,6 +195,7 @@ function App() {
         </div>
 
         <div className="profile">
+
           <div className="avatar my-avatar">A</div>
 
           <div>
@@ -182,11 +204,14 @@ function App() {
           </div>
 
           <span className="profile-menu">•••</span>
+
         </div>
 
         <div className="sidebar-label">MENU</div>
 
         <nav className="menu">
+
+          {/* CHATS */}
 
           <button
             className={`menu-item ${
@@ -203,6 +228,8 @@ function App() {
             ▣ <span>Chats</span>
           </button>
 
+          {/* CONTACTS */}
+
           <button
             className={`menu-item ${
               activePage === "contacts" ? "active" : ""
@@ -214,6 +241,8 @@ function App() {
           >
             ♙ <span>Contacts</span>
           </button>
+
+          {/* STARRED */}
 
           <button
             className={`menu-item ${
@@ -239,6 +268,7 @@ function App() {
         {/* DARK MODE */}
 
         <div className="sidebar-bottom">
+
           <button
             className="theme-button"
             onClick={() => setDarkMode(!darkMode)}
@@ -247,7 +277,14 @@ function App() {
             {darkMode ? "Light Mode" : "Dark Mode"}
           </button>
 
+          {/* API STATUS */}
+
+          <p className="api-status">
+            ● {apiStatus}
+          </p>
+
           <p>Connectly v1.0</p>
+
         </div>
 
       </aside>
@@ -269,10 +306,14 @@ function App() {
           <main className="chat-list">
 
             <div className="list-header">
+
               <div>
                 <h1>
-                  {filterMode === "starred" ? "Starred" : "Messages"}
+                  {filterMode === "starred"
+                    ? "Starred"
+                    : "Messages"}
                 </h1>
+
                 <p>
                   {filterMode === "starred"
                     ? "Your important conversations"
@@ -281,11 +322,13 @@ function App() {
               </div>
 
               <button className="new-chat">+</button>
+
             </div>
 
             {/* SEARCH */}
 
             <div className="search-box">
+
               <span>⌕</span>
 
               <input
@@ -294,9 +337,11 @@ function App() {
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
               />
+
             </div>
 
             <div className="chat-heading">
+
               <span>
                 {filterMode === "starred"
                   ? "STARRED MESSAGES"
@@ -304,6 +349,7 @@ function App() {
               </span>
 
               <span>{displayedChats.length}</span>
+
             </div>
 
             {/* CHAT ITEMS */}
@@ -327,18 +373,23 @@ function App() {
                     className="avatar"
                     style={{ background: chat.color }}
                   >
+
                     {chat.avatar}
 
                     {chat.online && (
                       <span className="online-dot" />
                     )}
+
                   </div>
 
                   <div className="chat-info">
 
                     <div className="chat-name-row">
+
                       <h4>{chat.name}</h4>
+
                       <span>{chat.time}</span>
+
                     </div>
 
                     <p>{chat.message}</p>
@@ -392,14 +443,17 @@ function App() {
                         background: selectedChat.color,
                       }}
                     >
+
                       {selectedChat.avatar}
 
                       {selectedChat.online && (
                         <span className="online-dot" />
                       )}
+
                     </div>
 
                     <div>
+
                       <h3>{selectedChat.name}</h3>
 
                       <p>
@@ -407,6 +461,7 @@ function App() {
                           ? "● Online"
                           : "Offline"}
                       </p>
+
                     </div>
 
                   </div>
@@ -436,7 +491,9 @@ function App() {
 
                 <div className="messages-area">
 
-                  <div className="date-label">TODAY</div>
+                  <div className="date-label">
+                    TODAY
+                  </div>
 
                   {selectedChat.messages.map((msg, index) => (
 
@@ -448,11 +505,13 @@ function App() {
                     >
 
                       <div className="message-bubble">
+
                         {msg.text}
 
                         <span className="message-time">
                           10:30 AM {msg.sent ? "✓✓" : ""}
                         </span>
+
                       </div>
 
                     </div>
