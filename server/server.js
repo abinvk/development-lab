@@ -1,19 +1,15 @@
-const express = require("express");
-const cors = require("cors");
-require("dotenv").config();
+import "dotenv/config";
+import express from "express";
+import cors from "cors";
+import mongoose from "mongoose";
+import authRoutes from "./routes/authRoutes.js";
 
 const app = express();
 
-// Middleware
 app.use(cors());
 app.use(express.json());
 
-// Home Route
-app.get("/", (req, res) => {
-  res.send("Connectly Backend Server is Running!");
-});
-
-// API Status Route
+// API STATUS
 app.get("/api/status", (req, res) => {
   res.json({
     success: true,
@@ -21,9 +17,26 @@ app.get("/api/status", (req, res) => {
   });
 });
 
-// Start Server
+// AUTH ROUTES
+app.use("/api/auth", authRoutes);
+
+// START SERVER
 const PORT = process.env.PORT || 5000;
 
-app.listen(PORT, () => {
-  console.log(`Connectly server running on port ${PORT}`);
-});
+async function startServer() {
+  try {
+    await mongoose.connect(process.env.MONGO_URI);
+
+    console.log("MongoDB Connected Successfully!");
+
+    app.listen(PORT, () => {
+      console.log(`Connectly server running on port ${PORT}`);
+    });
+  } catch (error) {
+    console.error("MongoDB Connection Failed:");
+    console.error(error.message);
+    process.exit(1);
+  }
+}
+
+startServer();
