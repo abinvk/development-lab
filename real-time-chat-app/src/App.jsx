@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import "./App.css";
 import Contacts from "./pages/Contacts";
+import Auth from "./pages/Auth";
 
 const initialChats = [
   {
@@ -69,6 +70,16 @@ function App() {
   const [mobileChatOpen, setMobileChatOpen] = useState(false);
   const [activePage, setActivePage] = useState("chats");
   const [filterMode, setFilterMode] = useState("all");
+
+  // AUTHENTICATION
+
+  const [currentUser, setCurrentUser] = useState(null);
+  const [authToken, setAuthToken] = useState(null);
+
+  function handleLogin(user, token) {
+    setCurrentUser(user);
+    setAuthToken(token);
+  }
 
   // BACKEND API STATUS
 
@@ -176,6 +187,12 @@ function App() {
     setMobileChatOpen(true);
   }
 
+  // SHOW LOGIN PAGE
+
+  if (!authToken) {
+    return <Auth onLogin={handleLogin} />;
+  }
+
   return (
     <div
       className={`app ${darkMode ? "dark" : ""} ${
@@ -196,11 +213,13 @@ function App() {
 
         <div className="profile">
 
-          <div className="avatar my-avatar">A</div>
+          <div className="avatar my-avatar">
+            {currentUser?.name?.charAt(0) || "A"}
+          </div>
 
           <div>
-            <h4>Abin VK</h4>
-            <p>My Account</p>
+            <h4>{currentUser?.name || "User"}</h4>
+            <p>{currentUser?.email || "My Account"}</p>
           </div>
 
           <span className="profile-menu">•••</span>
