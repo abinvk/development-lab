@@ -81,6 +81,20 @@ function App() {
     setAuthToken(token);
   }
 
+  // LOGOUT
+
+  function handleLogout() {
+    setCurrentUser(null);
+    setAuthToken(null);
+
+    setSelectedId(1);
+    setSearch("");
+    setMessage("");
+    setFilterMode("all");
+    setActivePage("chats");
+    setMobileChatOpen(false);
+  }
+
   // BACKEND API STATUS
 
   const [apiStatus, setApiStatus] = useState("Checking...");
@@ -284,7 +298,7 @@ function App() {
 
         </nav>
 
-        {/* DARK MODE */}
+        {/* SIDEBAR BOTTOM */}
 
         <div className="sidebar-bottom">
 
@@ -301,6 +315,15 @@ function App() {
           <p className="api-status">
             ● {apiStatus}
           </p>
+
+          {/* LOGOUT BUTTON */}
+
+          <button
+            className="logout-button"
+            onClick={handleLogout}
+          >
+            ↪ <span>Logout</span>
+          </button>
 
           <p>Connectly v1.0</p>
 

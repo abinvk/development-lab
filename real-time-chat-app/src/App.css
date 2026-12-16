@@ -992,3 +992,85 @@ button {
     padding: 30px 22px;
   }
 }
+
+.logout-button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 12px;
+  border: none;
+  border-radius: 10px;
+  background: #ffe8e8;
+  color: #e04444;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+}
+
+.logout-button:hover {
+  background: #ffd5d5;
+}
+/* SIDEBAR LAYOUT FIX */
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+/* SIDEBAR BOTTOM */
+
+.sidebar-bottom {
+  margin-top: auto;
+  flex-shrink: 0;
+  padding: 15px 12px 20px;
+}
+
+/* VISIBLE LOGOUT BUTTON */
+
+.logout-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  width: 100%;
+  min-height: 48px;
+
+  margin-top: 18px;
+  margin-bottom: 12px;
+
+  padding: 12px 16px;
+
+  background: #dc3545;
+  color: #ffffff;
+
+  border: none;
+  border-radius: 10px;
+
+  font-size: 15px;
+  font-weight: 700;
+
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.logout-button:hover {
+  background: #b92332;
+  transform: translateY(-2px);
+}
+
+.logout-button span {
+  display: inline-block;
+}
+
+.dark .logout-button {
+  background: #e04455;
+  color: #ffffff;
+}
+
+.dark .logout-button:hover {
+  background: #c52e40;
+}
